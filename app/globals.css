@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #050b18;
+  --color-navy-900: #0a1128;
+  --color-navy-800: #0f1c3f;
+  --color-navy-700: #162a5b;
+  --color-navy-600: #1e3878;
+
+  --color-gold-200: #fcf4dc;
+  --color-gold-300: #f6e2a9;
+  --color-gold-400: #e8c76b;
+  --color-gold-500: #d4af37;
+  --color-gold-600: #b79227;
+  --color-gold-700: #8d6f1a;
+
+  --color-ivory-50: #fdfcf9;
+  --color-ivory-100: #faf7f0;
+  --color-ivory-200: #f3ede0;
+  --color-ivory-300: #e9dec9;
+  --color-ivory-900: #212529;
+}
+
+:root {
+  --background: #faf7f0;
+  --foreground: #0a1128;
+}
+
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif;
+  overflow-x: hidden;
+  /* Removed global touch-action: manipulation — it interferes with iOS Safari
+     tap events on SVG children and buttons. Applied selectively below instead. */
+  min-height: 100dvh;
+}
+
+/* Apply manipulation touch-action only to interactive elements, not body */
+button,
+a,
+[role="button"],
+select,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Ensure buttons always have pointer cursor and correct box sizing */
+button {
+  cursor: pointer;
+  -webkit-appearance: none;
+}
+
+/* SVG children in buttons must never intercept pointer events */
+button svg,
+a svg {
+  pointer-events: none;
+}
+
+/* Tamil font helper ensuring standard Unicode rendering */
+.font-tamil {
+  font-family: "Noto Sans Tamil", "Latha", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.7;
+}
+
+/* Utility to hide scrollbars on mobile quick-chip carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Minimum 44×44px touch targets for accessibility on mobile */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}

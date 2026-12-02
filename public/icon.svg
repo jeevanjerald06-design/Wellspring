@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1128" />
+      <stop offset="50%" stop-color="#0f1c3f" />
+      <stop offset="100%" stop-color="#162a5b" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6e2a9" />
+      <stop offset="40%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#b79227" />
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.2" />
+      <stop offset="50%" stop-color="#d4af37" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0.2" />
+    </linearGradient>
+    <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
+  <rect x="12" y="12" width="488" height="488" rx="100" fill="none" stroke="url(#goldGrad)" stroke-width="8" opacity="0.8" />
+
+  <!-- Wellspring Living Water Radial Glow -->
+  <circle cx="256" cy="270" r="160" fill="#d4af37" opacity="0.06" />
+
+  <!-- Living Water / Wellspring Waves -->
+  <path d="M 120 370 Q 256 420 392 370" fill="none" stroke="url(#waveGrad)" stroke-width="8" stroke-linecap="round" />
+  <path d="M 150 400 Q 256 445 362 400" fill="none" stroke="url(#waveGrad)" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Sacred Cross Emblem -->
+  <g filter="url(#goldGlow)">
+    <!-- Vertical Cross Beam -->
+    <rect x="236" y="96" width="40" height="264" rx="6" fill="url(#goldGrad)" />
+    <!-- Horizontal Cross Beam -->
+    <rect x="156" y="168" width="200" height="40" rx="6" fill="url(#goldGrad)" />
+    <!-- Inner Ivory Highlight -->
+    <rect x="252" y="102" width="8" height="252" rx="4" fill="#faf7f0" opacity="0.6" />
+    <rect x="162" y="184" width="188" height="8" rx="4" fill="#faf7f0" opacity="0.6" />
+  </g>
+</svg>
